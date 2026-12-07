@@ -252,6 +252,15 @@
     letter-spacing: 0.5px;
     margin-bottom: 10px;
   }
+  /* Email as a clickable link — inherits white color from .order */
+  a.email {
+    display: block;
+    color: white;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-color: rgba(255,255,255,0.45);
+  }
+  a.email:hover { text-decoration-color: white; }
   .order .delivery {
     display: inline-block;
     background: #2a7a3d;
@@ -264,6 +273,32 @@
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
   }
+
+  /* ── Donate button on each card ── */
+  .donate-btn {
+    display: none; /* hidden for now — re-enable by changing to inline-block */
+    margin-top: 6px;
+    font-size: clamp(9px, 0.9vw, 10px);
+    color: #1f5c2e;
+    font-weight: 700;
+    text-decoration: none;
+    border: 1.5px solid #1f5c2e;
+    border-radius: 999px;
+    padding: 2px 10px;
+    letter-spacing: 0.3px;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+  .donate-btn:hover { background: #1f5c2e; color: white; }
+  @media print { .donate-btn { display: none !important; } }
+
+  /* ── CATA link ── */
+  .cata a {
+    color: #1f5c2e;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  .cata a:hover { color: #2a7a3d; }
 
   /* ── CATA footer ── */
   .cata {
@@ -431,6 +466,7 @@
         <div class="product-name"><span class="lang-en">Grave Blanket</span><span class="lang-es">Cobertor F&uacute;nebre</span></div>
         <div class="product-desc"><span class="lang-en">Fresh evergreen blanket with red bow &amp; pinecones</span><span class="lang-es">Manta de pino natural con lazo rojo y pi&ntilde;as</span></div>
         <div class="product-price">$35</div>
+        <a class="donate-btn" href="https://cata-farmworkers.ourpowerbase.net/civicrm/contribute/transact?reset=1&amp;id=1&amp;price_4=35&amp;custom_91=Grave%20Blanket%20-%20Holiday%20Greens%202026" target="_blank"><span class="lang-en">Donate for this item &rarr;</span><span class="lang-es">Donar por este art&iacute;culo &rarr;</span></a>
       </div>
     </div>
 
@@ -446,6 +482,7 @@
           <div class="product-name"><span class="lang-en">12&quot; Wreath &mdash; with Bow</span><span class="lang-es">Corona de 12&quot; &mdash; con Lazo</span></div>
           <div class="product-desc"><span class="lang-en">Fresh evergreen with red velvet bow</span><span class="lang-es">Pino natural con lazo de terciopelo rojo</span></div>
           <div class="product-price">$15</div>
+          <a class="donate-btn" href="https://cata-farmworkers.ourpowerbase.net/civicrm/contribute/transact?reset=1&amp;id=1&amp;price_4=15&amp;custom_91=12%22%20Wreath%20with%20Bow%20-%20Holiday%20Greens%202026" target="_blank"><span class="lang-en">Donate for this item &rarr;</span><span class="lang-es">Donar por este art&iacute;culo &rarr;</span></a>
         </div>
       </div>
 
@@ -457,6 +494,7 @@
           <div class="product-name"><span class="lang-en">12&quot; Wreath &mdash; Bow &amp; Pinecones</span><span class="lang-es">Corona de 12&quot; &mdash; Lazo y Pi&ntilde;as</span></div>
           <div class="product-desc"><span class="lang-en">Fresh evergreen with bow &amp; frosted pinecones</span><span class="lang-es">Pino natural con lazo y pi&ntilde;as escarchadas</span></div>
           <div class="product-price">$20</div>
+          <a class="donate-btn" href="https://cata-farmworkers.ourpowerbase.net/civicrm/contribute/transact?reset=1&amp;id=1&amp;price_4=20&amp;custom_91=12%22%20Wreath%20Bow%20%26%20Pinecones%20-%20Holiday%20Greens%202026" target="_blank"><span class="lang-en">Donate for this item &rarr;</span><span class="lang-es">Donar por este art&iacute;culo &rarr;</span></a>
         </div>
       </div>
 
@@ -468,6 +506,7 @@
           <div class="product-name"><span class="lang-en">Door Swag</span><span class="lang-es">Fest&oacute;n para Puerta</span></div>
           <div class="product-desc"><span class="lang-en">Fresh evergreen swag with bow, pinecone &amp; holly</span><span class="lang-es">Fest&oacute;n de pino natural con lazo, pi&ntilde;a y acebo</span></div>
           <div class="product-price">$12</div>
+          <a class="donate-btn" href="https://cata-farmworkers.ourpowerbase.net/civicrm/contribute/transact?reset=1&amp;id=1&amp;price_4=12&amp;custom_91=Door%20Swag%20-%20Holiday%20Greens%202026" target="_blank"><span class="lang-en">Donate for this item &rarr;</span><span class="lang-es">Donar por este art&iacute;culo &rarr;</span></a>
         </div>
       </div>
 
@@ -477,19 +516,55 @@
 
   <div class="order">
     <div class="label"><span class="lang-en">To order, email</span><span class="lang-es">Para ordenar, escr&iacute;benos</span></div>
-    <div class="email">Hco.nj.admin@gmail.com</div>
+    <a id="emailLink" class="email" href="#">Hco.nj.admin@gmail.com</a>
     <div class="delivery"><span class="lang-en">Delivery included &middot; Starting Dec. 9&nbsp;&nbsp;|&nbsp;&nbsp;Hammonton, NJ only</span><span class="lang-es">Entrega incluida &middot; A partir del 9 de dic.&nbsp;&nbsp;|&nbsp;&nbsp;Solo en Hammonton, NJ</span></div>
   </div>
 
   <div class="cata">
     <span class="lang-en">100% of proceeds benefit <strong>CATA &ndash; The Farmworker Support Committee&rsquo;s Solidarity Fund</strong>,
     providing assistance to immigrant families and community members in need.
-    This fundraiser is organized by Hammonton, NJ residents in support of our immigrant neighbors.</span>
+    This fundraiser is organized by Hammonton, NJ residents in support of our immigrant neighbors.
+    Learn more: <a href="https://www.cata-farmworkers.org/" target="_blank">www.cata-farmworkers.org</a></span>
     <span class="lang-es">El 100% de las ganancias beneficia al <strong>CATA &ndash; Fondo de Solidaridad del Comit&eacute; de Apoyo a los Trabajadores Agr&iacute;colas</strong>,
     brindando ayuda a familias inmigrantes y miembros de la comunidad en necesidad.
-    Esta recaudaci&oacute;n est&aacute; organizada por residentes de Hammonton, NJ en apoyo a nuestros vecinos inmigrantes.</span>
+    Esta recaudaci&oacute;n est&aacute; organizada por residentes de Hammonton, NJ en apoyo a nuestros vecinos inmigrantes.
+    M&aacute;s informaci&oacute;n: <a href="https://www.cata-farmworkers.org/" target="_blank">www.cata-farmworkers.org</a></span>
   </div>
 
 </div>
+
+<script>
+  (function () {
+    var subject = 'Holiday Greens 2026 - Order Request';
+    var body = [
+      'Hello,',
+      '',
+      "I'd like to place an order for Holiday Greens 2026.",
+      '',
+      'Name: ',
+      'Phone / Best way to reach me: ',
+      '',
+      '--- ITEMS ORDERED ---',
+      'Grave Blanket ($35)                      Qty: ',
+      '12" Wreath with Bow ($15)                Qty: ',
+      '12" Wreath, Bow & Pinecones ($20)        Qty: ',
+      'Door Swag ($12)                          Qty: ',
+      '',
+      '--- DELIVERY ---',
+      'Delivery address (Hammonton, NJ only): ',
+      '',
+      '--- PAYMENT ---',
+      'Payment method (delete those that do not apply):',
+      '  Cash  /  Check made out to CATA  /  Online donation at www.cata-farmworkers.org',
+      '',
+      'Thank you!'
+    ].join('\n');
+
+    var link = document.getElementById('emailLink');
+    link.href = 'mailto:Hco.nj.admin@gmail.com'
+      + '?subject=' + encodeURIComponent(subject)
+      + '&body='    + encodeURIComponent(body);
+  })();
+</script>
 </body>
 </html>
