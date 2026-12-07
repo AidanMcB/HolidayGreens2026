@@ -577,7 +577,7 @@
         'Cash  /  Check made out to CATA  /  Online donation at www.cata-farmworkers.org',
         '',
         'Thank you!'
-      ]).join('\n');
+      ]).join('\r\n'); // \r\n (CRLF) required for iOS Mail to render line breaks
     }
 
     function makeMailto(selectedKey) {
