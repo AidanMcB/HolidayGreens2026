@@ -157,6 +157,15 @@
     box-shadow: 0 10px 28px rgba(0,0,0,0.15);
   }
 
+  /* Clickable product cards */
+  .product[data-item] {
+    cursor: pointer;
+  }
+  .product[data-item]:hover {
+    border-color: #1f5c2e;
+    box-shadow: 0 10px 28px rgba(0,0,0,0.15), 0 0 0 2px #1f5c2e;
+  }
+
   /* ── Image box ── */
   .product-img-box {
     aspect-ratio: 4/3;
@@ -458,7 +467,7 @@
   <div class="products-grid">
 
     <!-- 1. Grave Blanket — full-width hero on mobile + medium; equal cell on wide -->
-    <div class="product">
+    <div class="product" data-item="grave-blanket">
       <div class="product-img-box" style="--bg: url('assets/grave-blanket.webp')">
         <img src="assets/grave-blanket.webp" alt="Grave Blanket">
       </div>
@@ -474,7 +483,7 @@
               on print this div becomes a flex row -->
     <div class="trio-row">
 
-      <div class="product">
+      <div class="product" data-item="wreath-bow">
         <div class="product-img-box" style="--bg: url('assets/wreath-no-pinecones.webp')">
           <img src="assets/wreath-no-pinecones.webp" alt="12 inch Wreath with Bow">
         </div>
@@ -486,7 +495,7 @@
         </div>
       </div>
 
-      <div class="product">
+      <div class="product" data-item="wreath-pinecones">
         <div class="product-img-box" style="--bg: url('assets/wreath-with-pinecones.webp')">
           <img src="assets/wreath-with-pinecones.webp" alt="12 inch Wreath with Bow and Pinecones">
         </div>
@@ -498,7 +507,7 @@
         </div>
       </div>
 
-      <div class="product">
+      <div class="product" data-item="door-swag">
         <div class="product-img-box" style="--bg: url('assets/door-swag.webp')">
           <img src="assets/door-swag.webp" alt="Door Swag">
         </div>
@@ -535,35 +544,61 @@
 
 <script>
   (function () {
-    var subject = 'Holiday Greens 2026 - Order Request';
-    var body = [
-      "Hello, I'd like to place an order for Holiday Greens 2026.",
-      '',
-      'NAME:',
-      'PHONE (optional):',
-      '',
-      '------------------------------',
-      'WHAT I\'D LIKE TO ORDER:',
-      '------------------------------',
-      '',
-      'Grave Blanket ($35) ........... Qty: ',
-      '12" Wreath w/ Bow ($16) ....... Qty: ',
-      '12" Wreath Bow+Pinecones ($24). Qty: ',
-      'Door Swag ($15) ............... Qty: ',
-      '',
-      '------------------------------',
-      'PAYMENT METHOD:',
-      '------------------------------',
-      '(Delete those that do not apply)',
-      'Cash  /  Check made out to CATA  /  Online donation at www.cata-farmworkers.org',
-      '',
-      'Thank you!'
-    ].join('\n');
+    var EMAIL   = 'Hco.nj.admin@gmail.com';
+    var SUBJECT = 'Holiday Greens 2026 - Order Request';
 
-    var link = document.getElementById('emailLink');
-    link.href = 'mailto:Hco.nj.admin@gmail.com'
-      + '?subject=' + encodeURIComponent(subject)
-      + '&body='    + encodeURIComponent(body);
+    var ITEMS = [
+      { key: 'grave-blanket',    line: 'Grave Blanket ($35) ........... Qty: ' },
+      { key: 'wreath-bow',       line: '12" Wreath w/ Bow ($16) ....... Qty: ' },
+      { key: 'wreath-pinecones', line: '12" Wreath Bow+Pinecones ($24). Qty: ' },
+      { key: 'door-swag',        line: 'Door Swag ($15) ............... Qty: ' }
+    ];
+
+    function buildBody(selectedKey) {
+      var itemLines = ITEMS.map(function (item) {
+        return item.line + (item.key === selectedKey ? '1' : '');
+      });
+      return [
+        "Hello, I'd like to place an order for Holiday Greens 2026.",
+        '',
+        'NAME:',
+        'PHONE (optional):',
+        '',
+        '------------------------------',
+        "WHAT I'D LIKE TO ORDER:",
+        '------------------------------',
+        ''
+      ].concat(itemLines).concat([
+        '',
+        '------------------------------',
+        'PAYMENT METHOD:',
+        '------------------------------',
+        '(Delete those that do not apply)',
+        'Cash  /  Check made out to CATA  /  Online donation at www.cata-farmworkers.org',
+        '',
+        'Thank you!'
+      ]).join('\n');
+    }
+
+    function makeMailto(selectedKey) {
+      return 'mailto:' + EMAIL
+        + '?subject=' + encodeURIComponent(SUBJECT)
+        + '&body='    + encodeURIComponent(buildBody(selectedKey));
+    }
+
+    // Generic email button — no item pre-selected
+    document.getElementById('emailLink').href = makeMailto(null);
+
+    // Each product card opens a prefilled email with Qty: 1 for that item
+    ITEMS.forEach(function (item) {
+      var card = document.querySelector('[data-item="' + item.key + '"]');
+      if (!card) return;
+      card.addEventListener('click', function (e) {
+        // Don't fire if the click was on a child link (donate btn, etc.)
+        if (e.target.closest('a')) return;
+        window.location.href = makeMailto(item.key);
+      });
+    });
   })();
 </script>
 </body>
